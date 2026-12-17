@@ -2,9 +2,11 @@ import { io } from 'socket.io-client';
 
 export const getToken = () => localStorage.getItem('quizify_token');
 
+const API_URL = "https://quizify-fvml.onrender.com";
+
 export async function api(path, { method = 'GET', body } = {}) {
   const token = getToken();
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_URL}/api${path}`, {
     method,
     headers: {
       ...(body ? { 'Content-Type': 'application/json' } : {}),
@@ -24,6 +26,6 @@ export async function api(path, { method = 'GET', body } = {}) {
 // One shared websocket connection per tab.
 let socket;
 export function getSocket() {
-  if (!socket) socket = io({ transports: ['websocket', 'polling'] });
+  if (!socket) socket = io(API_URL, { transports: ['websocket', 'polling'] });
   return socket;
 }
