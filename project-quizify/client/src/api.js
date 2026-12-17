@@ -2,7 +2,7 @@ import { io } from 'socket.io-client';
 
 export const getToken = () => localStorage.getItem('quizify_token');
 
-const API_URL = "https://quizify-fvml.onrender.com";
+const API_URL = const API_URL = "https://quizify-iql5.onrender.com";
 
 export async function api(path, { method = 'GET', body } = {}) {
   const token = getToken();
