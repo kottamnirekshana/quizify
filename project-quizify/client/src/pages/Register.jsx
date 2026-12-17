@@ -15,8 +15,8 @@ export default function Register() {
     setError('');
     setBusy(true);
     try {
-      const user = await register(form);
-      navigate(homeFor(user.role));
+      await register(form);
+navigate(homeFor(form.role));
     } catch (err) {
       setError(err.message);
     } finally {

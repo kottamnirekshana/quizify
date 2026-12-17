@@ -15,7 +15,7 @@ export default function Login() {
     setBusy(true);
     try {
       const user = await login(form.email, form.password);
-      navigate(homeFor(user.role));
+navigate(homeFor(user?.role || 'student'));
     } catch (err) {
       setError(err.message);
     } finally {
